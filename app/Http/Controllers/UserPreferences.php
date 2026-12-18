@@ -12,6 +12,8 @@ class UserPreferences extends Controller
 {
     public function store(Request $request): JsonResponse
     {
+
+//
         $validated = $request->validate([
             'shopping_for' => ['required', 'string', 'in:'.implode(',', array_column(ShoppingFor::cases(), 'value'))],
             'age_range' => ['required', 'string', 'in:'.implode(',', array_column(AgeRange::cases(), 'value'))],
